@@ -1,0 +1,238 @@
+/* 株式会社PLUS. 会社ホームページ */
+:root {
+  --ai: #1E5561;        /* 藍鉄 */
+  --ai-deep: #163f48;
+  --ground: #F4F5F3;    /* 地 */
+  --paper: #ffffff;
+  --ink: #23292b;
+  --ink-soft: #55605f;
+  --line: #d9dddb;
+  --todo-bg: #fff4d6;
+  --todo-ink: #7a5300;
+  --sans: "IBM Plex Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.9;
+  letter-spacing: 0.03em;
+  font-feature-settings: "palt" 0;
+}
+
+a { color: var(--ai); text-underline-offset: 0.2em; }
+a:hover { color: var(--ai-deep); }
+a:focus-visible { outline: 2px solid var(--ai); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { width: min(100% - 40px, 760px); margin-inline: auto; }
+
+/* ヘッダー */
+.site-header {
+  background: var(--ai);
+  color: #fff;
+}
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+.brand {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  color: #fff;
+  text-decoration: none;
+}
+.brand:hover { color: #fff; }
+.site-nav a {
+  color: #e3ecee;
+  font-size: 0.875rem;
+  text-decoration: none;
+  margin-left: 1.25em;
+}
+.site-nav a:hover { color: #fff; text-decoration: underline; }
+
+/* 表紙 */
+.hero {
+  padding: 72px 0 64px;
+  border-bottom: 1px solid var(--line);
+}
+.hero .eyebrow {
+  margin: 0 0 12px;
+  color: var(--ai);
+  font-size: 0.8125rem;
+  letter-spacing: 0.2em;
+}
+.hero h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.625rem, 5.2vw, 2.375rem);
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+}
+.hero .lead {
+  margin: 24px 0 0;
+  color: var(--ink-soft);
+  max-width: 34em;
+}
+.rule {
+  width: 48px;
+  height: 2px;
+  background: var(--ai);
+  border: 0;
+  margin: 28px 0 0;
+}
+
+/* 節 */
+.section { padding: 56px 0; }
+.section + .section { border-top: 1px solid var(--line); }
+.section h2 {
+  margin: 0 0 28px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.375rem;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75em;
+}
+.section h2 .en {
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  color: var(--ai);
+  text-transform: uppercase;
+}
+.section p { margin: 0 0 1em; }
+
+/* 会社概要 */
+.profile {
+  margin: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.profile div {
+  display: grid;
+  grid-template-columns: 9em 1fr;
+  gap: 16px;
+  padding: 16px 20px;
+}
+.profile div + div { border-top: 1px solid var(--line); }
+.profile dt { color: var(--ai); font-weight: 500; }
+.profile dd { margin: 0; overflow-wrap: anywhere; }
+
+/* お問い合わせ */
+.contact-box {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--ai);
+  border-radius: 4px;
+  padding: 24px;
+}
+.contact-box p:last-child { margin-bottom: 0; }
+.mail {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.note { color: var(--ink-soft); font-size: 0.875rem; }
+
+/* 未確定の印 */
+.todo {
+  display: inline-block;
+  background: var(--todo-bg);
+  color: var(--todo-ink);
+  font-size: 0.875em;
+  padding: 0 0.5em;
+  border-radius: 3px;
+}
+
+/* プライバシーポリシー */
+.doc h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 4.8vw, 2rem);
+  letter-spacing: 0.06em;
+}
+.doc .meta { color: var(--ink-soft); font-size: 0.875rem; margin-top: 12px; }
+.doc h2 {
+  margin: 44px 0 12px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.1875rem;
+  letter-spacing: 0.05em;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.doc ol, .doc ul { padding-left: 1.5em; margin: 0 0 1em; }
+.doc li { margin-bottom: 0.35em; }
+.doc .contact-box { margin-top: 12px; }
+
+/* フッター */
+.site-footer {
+  background: var(--ai-deep);
+  color: #cfdcdf;
+  font-size: 0.8125rem;
+  padding: 32px 0;
+  margin-top: 24px;
+}
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+.site-footer a { color: #e3ecee; }
+.site-footer a:hover { color: #fff; }
+
+@media (max-width: 560px) {
+  body { font-size: 15px; line-height: 1.85; }
+  .hero { padding: 48px 0 44px; }
+  .section { padding: 44px 0; }
+  .profile div { grid-template-columns: 1fr; gap: 2px; padding: 14px 16px; }
+  .profile dt { font-size: 0.8125rem; }
+  .site-nav a { margin-left: 1em; font-size: 0.8125rem; }
+  .site-footer .wrap { flex-direction: column; }
+}
+.doc .end { margin-top: 32px; }
+.doc .first { margin-top: 20px; }
+
+/* スマホの見出し帯：項目を折り返さない */
+.site-nav { white-space: nowrap; }
+@media (max-width: 480px) {
+  .site-nav a { margin-left: 0.9em; }
+  .site-nav .nav-wide { display: none; }
+}
+.hero h1 .nb { display: inline-block; }
+
+/* 委託先の表 */
+.table-wrap { overflow-x: auto; margin: 0 0 1em; -webkit-overflow-scrolling: touch; }
+.vendors { width: 100%; min-width: 560px; border-collapse: collapse; background: var(--paper); font-size: 0.875rem; line-height: 1.7; }
+.vendors th, .vendors td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.vendors th { background: #e8eeef; color: var(--ai); font-weight: 500; white-space: nowrap; }
+@media (max-width: 560px) {
+  .vendors { min-width: 0; }
+  .vendors thead { display: none; }
+  .vendors tr { display: block; border: 1px solid var(--line); margin-bottom: 10px; }
+  .vendors td { display: block; border: 0; border-top: 1px solid var(--line); padding: 6px 12px; }
+  .vendors td:first-child { border-top: 0; font-weight: 500; color: var(--ai); }
+  .vendors td:nth-child(3)::before { content: "事業者の国："; color: var(--ink-soft); }
+  .vendors td:nth-child(4)::before { content: "データを置く国・地域："; color: var(--ink-soft); }
+}
+@media (min-width: 561px) { .vendors td:nth-child(3) { white-space: nowrap; } }
