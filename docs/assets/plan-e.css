@@ -3,6 +3,15 @@
    幅 760px 以下はスマホの並び。動きを減らす設定の端末では動かさない。
    CSP で inline の style を禁じているので、見た目はすべてこのファイルに置く。 */
 
+/* 書体はサイトの中に置き、ほかの事業者からは何も読み込まない(プライバシーポリシー第10項。2026-12-14、main 指示 #165)。
+   入手元は Google Fonts の公式の配布元(github.com/google/fonts の ofl/intertight・ofl/zenkakugothicnew)。許諾は同じ場所の OFL-*.txt。
+   Zen Kaku Gothic New は、トップ・製品ページ・メニュー・プライバシーポリシー・404 で使っている文字だけに絞ってある(fonts/plan-e/subset-chars.txt)。
+   ▎文を足したら、その文字が入っているか確かめ、無ければ作り直すこと(無い字は別の書体で出て、形が揃わなくなる)。 */
+@font-face { font-family: 'Inter Tight'; src: url('/assets/fonts/plan-e/InterTight-500-800.woff2') format('woff2'); font-weight: 500 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Zen Kaku Gothic New'; src: url('/assets/fonts/plan-e/ZenKakuGothicNew-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Zen Kaku Gothic New'; src: url('/assets/fonts/plan-e/ZenKakuGothicNew-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Zen Kaku Gothic New'; src: url('/assets/fonts/plan-e/ZenKakuGothicNew-900.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
+
 :root { --ink: #0E1320; --ghost: #EEF0F3; --navy: #22325A; --leaf: #A9CDA2; --sub: #2E3647; --pad: 24px; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
