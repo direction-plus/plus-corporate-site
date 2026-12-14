@@ -2,29 +2,35 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <!-- 書体は Google Fonts だけを外から読む(Inter Tight・Zen Kaku Gothic New)。スクリプトは自分の /assets/menu.js だけ -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>株式会社PLUS.</title>
-  <meta name="description" content="株式会社PLUS.は、葬儀社向けの業務システムを開発・提供しています。佐賀県多久市。">
+  <title>株式会社PLUS.｜見送りの仕事を、軽く、丁寧に。</title>
+  <meta name="description" content="株式会社PLUS.は、葬儀社向けの業務システム RITOLOG を開発・提供しています。佐賀県多久市。">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://direction.plus/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="株式会社PLUS.">
-  <meta property="og:description" content="葬儀社向けの業務システムを開発・提供しています。">
+  <meta property="og:description" content="見送りの仕事を、軽く、丁寧に。葬儀社向けの業務システム RITOLOG を開発・提供しています。">
   <meta property="og:url" content="https://direction.plus/">
-  <link rel="stylesheet" href="/assets/fonts/fonts.css">
-  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="/assets/plan-e.css">
+  <script src="/assets/menu.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "株式会社PLUS.",
+    "alternateName": "PLUS. Inc.",
     "url": "https://direction.plus/",
     "email": "info@direction.plus",
     "address": {
       "@type": "PostalAddress",
       "addressCountry": "JP",
+      "postalCode": "846-0002",
       "addressRegion": "佐賀県",
       "addressLocality": "多久市",
       "streetAddress": "北多久町小侍5787-2F"
@@ -32,67 +38,114 @@
   }
   </script>
 </head>
-<body>
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="/">株式会社PLUS.</a>
-      <nav class="site-nav" aria-label="サイト内">
-        <a class="nav-wide" href="#business">事業内容</a>
-        <a href="#company">会社概要</a>
-        <a href="#contact">お問い合わせ</a>
-      </nav>
-    </div>
-  </header>
+<body id="top">
+  <a class="skip" href="#main">本文へ</a>
+  <div class="page">
+    <span class="ghost ghost-l" aria-hidden="true">PLUS.</span>
+    <span class="ghost ghost-r" aria-hidden="true">Inc.</span>
 
-  <main>
-    <section class="hero">
-      <div class="wrap">
-        <p class="eyebrow">PLUS. Inc.</p>
-        <h1><span class="nb">葬儀の現場を支える</span><span class="nb">業務システムを</span><span class="nb">つくっています。</span></h1>
-        <hr class="rule">
-        <p class="lead">株式会社PLUS.は、佐賀県多久市の会社です。葬儀社の日々の業務に寄り添うシステムを開発し、提供しています。</p>
-      </div>
-    </section>
+    <header class="top">
+      <a href="/" aria-label="株式会社PLUS. トップ"><span class="top-mark" aria-hidden="true"></span></a>
+      <a class="pill" href="#menu" data-menu-open aria-controls="menu" aria-expanded="false">Menu</a>
+    </header>
 
-    <section class="section" id="business" aria-labelledby="business-title">
-      <div class="wrap">
-        <h2 id="business-title">事業内容 <span class="en">Business</span></h2>
-        <p>葬儀社向け業務システムの開発・提供</p>
-        <p class="note">ご葬儀の受付から施行、ご遺族とのやり取り、社内の事務まで、葬儀社の仕事をひとつながりで扱えるシステムを、現場の声を聞きながらつくっています。</p>
-      </div>
-    </section>
-
-    <section class="section" id="company" aria-labelledby="company-title">
-      <div class="wrap">
-        <h2 id="company-title">会社概要 <span class="en">Company</span></h2>
-        <dl class="profile">
-          <div><dt>会社名</dt><dd>株式会社PLUS.</dd></div>
-          <div><dt>法人番号</dt><dd>8300001013905</dd></div>
-          <div><dt>所在地</dt><dd>佐賀県多久市北多久町小侍5787-2F</dd></div>
-          <div><dt>代表者</dt><dd>代表取締役　南里 智子</dd></div>
-          <div><dt>事業内容</dt><dd>葬儀社向け業務システムの開発・提供</dd></div>
-          <div><dt>お問い合わせ</dt><dd><a href="mailto:info@direction.plus">info@direction.plus</a></dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="section" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <h2 id="contact-title">お問い合わせ <span class="en">Contact</span></h2>
-        <div class="contact-box">
-          <p>ご質問・ご相談は、メールでお寄せください。</p>
-          <p><a class="mail" href="mailto:info@direction.plus">info@direction.plus</a></p>
-          <p class="note">返信まで数日いただくことがあります。いただいた個人情報の扱いは<a href="/privacy">プライバシーポリシー</a>をご覧ください。</p>
+    <main id="main">
+      <div class="wrap col">
+        <div class="stack">
+          <div class="logo-box logo-176"><div class="logo logo-34" role="img" aria-label="RITOLOG"><span>L</span><span>R</span><span>I</span><span>T</span><span>O</span><span>G</span></div></div>
+          <span class="sm">葬儀の<br>業務システム</span>
+        </div>
+        <div class="rule"></div>
+        <div class="stack">
+          <span class="sm">Based in Taku, Saga<br>Working w/ funeral homes</span>
+          <h1 class="hg up d3">PLUS.<br>Inc.</h1>
         </div>
       </div>
-    </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <span>&copy; 株式会社PLUS.</span>
-      <a href="/privacy">プライバシーポリシー</a>
-    </div>
-  </footer>
+      <div class="wrap lead-block">
+        <p class="hg jp-big up d7">見送りの仕事を、<br>軽く、<br>丁寧に。</p>
+      </div>
+
+      <div class="wrap col">
+        <div></div>
+        <div class="rule"></div>
+        <div class="blobs" aria-hidden="true">
+          <span class="b b1"></span><span class="b b2"></span><span class="b b3"></span>
+          <span class="b b4"></span><span class="b b5"></span><span class="b b6"></span>
+        </div>
+      </div>
+
+      <div class="wrap col">
+        <div></div>
+        <div class="rule"></div>
+        <div class="claim">
+          <p class="hg en-mid" lang="en">One<br>Record,<br>End to<br><span class="indent">End.</span></p>
+          <p class="sm claim-text"><strong>儀式の現場を、ひとつながりに。</strong><br>葬儀の現場で試しながら、葬儀社が毎日使う道具をつくっています。</p>
+        </div>
+      </div>
+
+      <section class="wrap products sec" id="products" aria-labelledby="h-products">
+        <h2 class="sm" id="h-products">Products ( 1 )</h2>
+        <div class="cards">
+          <a class="card" href="/ritolog/">
+            <div class="logo-box logo-sq"><div class="logo logo-22" role="img" aria-label="RITOLOG"><span>L</span><span>R</span><span>I</span><span>T</span><span>O</span><span>G</span></div></div>
+            <span class="sm">RITOLOG<br>葬儀社向け</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="wrap col sec-lg" id="about" aria-labelledby="h-about">
+        <h2 class="sm" id="h-about">About</h2>
+        <div class="rule"></div>
+        <div class="sec-body">
+          <p class="about-big">葬儀の仕事は、待ったのきかない仕事です。だから道具は、静かで、確かであるべきだと考えています。</p>
+          <p class="about-sub">現場で困ったことを、そのまま次の改良につなげています。預かる情報を大切に扱い、ご遺族の情報を外部の AI に送ることはしません。</p>
+        </div>
+      </section>
+
+      <!-- 採用の行(「一緒につくる仲間を探しています」)は、職種が決まるまで出さない(main 指示 #162) -->
+      <section class="wrap col sec" id="partner" aria-labelledby="h-partner">
+        <h2 class="sm" id="h-partner">Partner</h2>
+        <div class="rule"></div>
+        <div class="rows">
+          <a class="row-link" href="mailto:info@direction.plus?subject=%E7%89%B9%E7%B4%84%E5%BA%97%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">特約店を募集しています<span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section class="wrap col sec" id="company" aria-labelledby="h-company">
+        <h2 class="sm" id="h-company">Company</h2>
+        <div class="rule"></div>
+        <dl class="company">
+          <dt class="sm">会社名</dt><dd>株式会社PLUS.（PLUS. Inc.）</dd>
+          <dt class="sm">代表者</dt><dd>代表取締役 南里 智子</dd>
+          <dt class="sm">所在地</dt><dd>〒846-0002 佐賀県多久市北多久町小侍5787-2F</dd>
+          <dt class="sm">法人番号</dt><dd>8300001013905</dd>
+          <dt class="sm">事業内容</dt><dd>冠婚葬祭の事業者向け業務システムの開発・提供</dd>
+        </dl>
+      </section>
+
+      <section class="wrap contact" id="contact" aria-labelledby="h-contact">
+        <h2 class="sm" id="h-contact">Contact</h2>
+        <a class="hg mail-big" href="mailto:info@direction.plus">info@<br>direction.plus</a>
+        <span class="sm sm-500">導入のご相談、特約店、取材、採用のことなど。</span>
+        <span class="fine">© PLUS. Inc.　<a href="/privacy">プライバシーポリシー</a></span>
+      </section>
+    </main>
+
+    <span class="ld" aria-hidden="true">100%</span>
+  </div>
+
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="メニュー">
+    <div class="menu-top"><a class="pill pill-light" href="#top" data-menu-close>Close</a></div>
+    <nav aria-label="サイト内">
+      <a href="/ritolog/">Products <span>製品</span></a>
+      <a href="/#about">About <span>私たちについて</span></a>
+      <a href="/#partner">Partner <span>特約店</span></a>
+      <a href="/#company">Company <span>会社概要</span></a>
+      <a href="/#contact">Contact <span>お問い合わせ</span></a>
+      <a href="https://app.ritolog.jp/login">Login <span>RITOLOG にログイン</span></a>
+    </nav>
+    <p class="fine"><a href="/privacy">プライバシーポリシー</a></p>
+  </div>
 </body>
 </html>

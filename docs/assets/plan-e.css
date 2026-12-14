@@ -1,0 +1,155 @@
+/* 案E(白黒・約4割の縦の線・太く大きな字・漂う黒い形)。トップ(/)と製品ページ(/ritolog/)で共通。
+   正本: design-20261214/hp/PlanE-PC.dc.html・PlanE-SP.dc.html(2026-12-14 19:40 の版)。
+   幅 760px 以下はスマホの並び。動きを減らす設定の端末では動かさない。
+   CSP で inline の style を禁じているので、見た目はすべてこのファイルに置く。 */
+
+:root { --ink: #0E1320; --ghost: #EEF0F3; --navy: #22325A; --leaf: #A9CDA2; --sub: #2E3647; --pad: 24px; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #FFFFFF; color: var(--ink); font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Noto Sans JP', sans-serif; }
+a { color: var(--ink); text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.skip { position: absolute; left: -9999px; top: 0; }
+.skip:focus { left: 16px; top: 16px; z-index: 30; background: #FFFFFF; padding: 8px 12px; }
+
+.page { position: relative; overflow: hidden; }
+.ghost { position: absolute; bottom: 24px; font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 160px; letter-spacing: -0.05em; line-height: 1; color: var(--ghost); pointer-events: none; user-select: none; }
+.ghost-l { left: 24px; }
+.ghost-r { right: 24px; }
+
+.sm { font-family: 'Inter Tight', 'Zen Kaku Gothic New', sans-serif; font-weight: 700; font-size: 13px; line-height: 1.35; color: var(--ink); }
+.sm-500 { font-weight: 500; }
+.hg { margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: clamp(56px, 8.4vw, 112px); line-height: .92; letter-spacing: -0.045em; color: var(--ink); }
+.jp-big { font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: clamp(40px, 6.4vw, 84px); line-height: 1.25; letter-spacing: -0.02em; }
+.en-mid { font-size: clamp(48px, 6.6vw, 88px); }
+.indent { padding-left: 1.3em; }
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 var(--pad); position: relative; }
+.col { display: grid; grid-template-columns: minmax(0, 37fr) 1px minmax(0, 63fr); column-gap: 20px; }
+.rule { background: var(--ink); }
+.stack { display: flex; flex-direction: column; justify-content: space-between; min-height: 560px; }
+
+/* 上の帯 */
+.top { display: flex; justify-content: space-between; align-items: center; padding: 24px 28px; position: relative; z-index: 2; }
+.top-mark { width: 20px; height: 20px; background: var(--ghost); display: block; }
+.pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--ink); color: #FFFFFF; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; }
+.pill-light { background: #FFFFFF; color: var(--ink); }
+
+/* RITOLOG のロゴ(十字。O だけ色) */
+.logo-box { background: var(--navy); display: flex; align-items: center; justify-content: center; }
+.logo-176 { width: 176px; height: 176px; }
+.logo-sq { aspect-ratio: 1 / 1; }
+.logo { display: grid; grid-template-columns: repeat(4, .9em); grid-template-rows: repeat(3, 1.1em); line-height: 1.1em; text-align: center; font-family: 'Inter Tight', sans-serif; font-weight: 700; color: #FFFFFF; }
+.logo-34 { font-size: 34px; }
+.logo-22 { font-size: 22px; }
+.logo-92 { font-size: clamp(56px, 7.2vw, 92px); }
+.logo span:nth-child(1) { grid-column: 4; grid-row: 1; }
+.logo span:nth-child(2) { grid-column: 1; grid-row: 2; }
+.logo span:nth-child(3) { grid-column: 2; grid-row: 2; }
+.logo span:nth-child(4) { grid-column: 3; grid-row: 2; }
+.logo span:nth-child(5) { grid-column: 4; grid-row: 2; color: var(--leaf); }
+.logo span:nth-child(6) { grid-column: 4; grid-row: 3; }
+
+/* 漂う黒い形 */
+@keyframes blob {
+  0% { border-radius: 48% 52% 60% 40% / 55% 45% 55% 45%; transform: translate(0, 0) scale(1); }
+  33% { border-radius: 60% 40% 45% 55% / 40% 60% 40% 60%; transform: translate(18px, -12px) scale(1.06); }
+  66% { border-radius: 42% 58% 52% 48% / 60% 40% 60% 40%; transform: translate(-14px, 10px) scale(.96); }
+  100% { border-radius: 48% 52% 60% 40% / 55% 45% 55% 45%; transform: translate(0, 0) scale(1); }
+}
+.blobs { position: relative; height: 380px; --sx: 1; --sy: 1; }
+.b { position: absolute; border-radius: 50%; background: var(--ink); filter: blur(6px); animation: blob 14s ease-in-out infinite; }
+.b1 { left: calc(60px * var(--sx)); top: calc(30px * var(--sy)); width: calc(70px * var(--sy)); height: calc(50px * var(--sy)); }
+.b2 { left: calc(130px * var(--sx)); top: calc(110px * var(--sy)); width: calc(190px * var(--sy)); height: calc(60px * var(--sy)); animation-delay: -4s; }
+.b3 { left: calc(20px * var(--sx)); top: calc(120px * var(--sy)); width: calc(34px * var(--sy)); height: calc(44px * var(--sy)); animation-delay: -8s; }
+.b4 { left: calc(40px * var(--sx)); top: calc(210px * var(--sy)); width: calc(70px * var(--sy)); height: calc(40px * var(--sy)); animation-delay: -2s; }
+.b5 { left: calc(220px * var(--sx)); top: calc(300px * var(--sy)); width: calc(80px * var(--sy)); height: calc(40px * var(--sy)); animation-delay: -10s; }
+.b6 { left: calc(280px * var(--sx)); top: calc(40px * var(--sy)); width: calc(30px * var(--sy)); height: calc(30px * var(--sy)); animation-delay: -6s; opacity: .5; }
+
+/* 出てくる動き・読み込みの表示 */
+@keyframes up { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+.up { opacity: 0; animation: up 1.8s cubic-bezier(.16, 1, .3, 1) forwards; }
+.d3 { animation-delay: .3s; }
+.d7 { animation-delay: .7s; }
+@keyframes gone { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
+.ld { position: absolute; left: 24px; top: 640px; font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 64px; letter-spacing: -0.04em; animation: gone 2.4s ease forwards; pointer-events: none; }
+
+/* 区切りの中身 */
+.lead-block { padding-top: 24px; }
+.claim { display: flex; flex-direction: column; gap: 40px; padding-bottom: 40px; }
+.claim-text { margin: 0; max-width: 320px; font-size: 14px; line-height: 1.7; }
+.claim-text strong { font-size: 20px; font-weight: 700; }
+.sec { padding-top: 120px; }
+.sec-lg { padding-top: 160px; }
+.sec-body { display: flex; flex-direction: column; gap: 24px; padding-bottom: 24px; }
+.products { display: flex; flex-direction: column; gap: 20px; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.card { display: flex; flex-direction: column; gap: 10px; }
+.card .logo-box { transition: background 1s cubic-bezier(.16, 1, .3, 1); }
+.card:hover .logo-box { background: #2C3F70; }
+.about-big { margin: 0; font-weight: 700; font-size: 28px; line-height: 1.6; letter-spacing: .02em; }
+.about-sub { margin: 0; font-size: 14px; line-height: 2; color: var(--sub); }
+.rows { display: flex; flex-direction: column; gap: 16px; padding-bottom: 24px; }
+.row-link { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--ink); font-weight: 700; font-size: 18px; }
+.row-link:hover { opacity: .7; }
+.company { margin: 0; display: grid; grid-template-columns: 112px minmax(0, 1fr); row-gap: 12px; font-size: 14px; line-height: 1.7; }
+.company dd { margin: 0; }
+.contact { padding-top: 160px; padding-bottom: 320px; display: flex; flex-direction: column; gap: 16px; }
+.mail-big { font-size: clamp(40px, 6vw, 80px); }
+.fine { font-size: 12px; font-weight: 500; color: var(--sub); }
+.fine a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 製品ページ */
+.p-hero { padding-top: 24px; }
+.p-h1 { margin: 0; font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.3; letter-spacing: -0.02em; }
+.p-text { margin: 0; font-size: 15px; line-height: 2; color: var(--sub); max-width: 560px; }
+.features { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--ink); }
+.features li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; padding: 24px 0; border-top: 1px solid var(--ink); }
+.features h3, .flow h3 { margin: 0 0 6px; font-size: 18px; font-weight: 700; }
+.features p, .flow p { margin: 0; font-size: 14px; line-height: 1.9; color: var(--sub); }
+.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.flow > div { padding-top: 16px; border-top: 1px solid var(--ink); display: flex; flex-direction: column; gap: 6px; }
+.p-contact { padding-top: 160px; padding-bottom: 320px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+.cta { min-height: 52px; padding: 0 28px; font-size: 15px; }
+/* 製品ページは下に © の行があるので、薄い PLUS. Inc. をその下に置く */
+.page-foot { padding-bottom: 200px; }
+.foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 24px 0 40px; border-top: 1px solid var(--ink); position: relative; z-index: 1; }
+
+/* 全画面のメニュー。JS が無くても #menu で開く(:target) */
+.menu { position: fixed; inset: 0; z-index: 20; display: none; flex-direction: column; background: var(--ink); color: #FFFFFF; padding: 24px 28px 40px; overflow-y: auto; }
+.menu:target, .menu.is-open { display: flex; }
+.menu-top { display: flex; justify-content: flex-end; }
+.menu nav { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 4px; max-width: 1040px; width: 100%; margin: 0 auto; padding: 32px 0; }
+.menu nav a { color: #FFFFFF; font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: clamp(40px, 7vw, 88px); line-height: 1.1; letter-spacing: -0.04em; display: inline-flex; align-items: baseline; gap: 16px; min-height: 44px; }
+.menu nav a:hover { opacity: .7; }
+.menu nav a span { font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 500; font-size: 14px; letter-spacing: 0; opacity: .7; }
+.menu .fine, .menu .fine a { color: #C4CAD6; max-width: 1040px; width: 100%; margin: 0 auto; }
+.menu a:focus-visible, .menu button:focus-visible { outline-color: #FFFFFF; }
+body.menu-open { overflow: hidden; }
+
+/* スマホの並び(760px 以下) */
+@media (max-width: 760px) {
+  .col { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  .rule { display: none; }
+  .ghost { font-size: 72px; }
+  .stack { min-height: 0; }
+  .logo-176 { width: 120px; height: 120px; }
+  .logo-34 { font-size: 24px; }
+  .blobs { height: 260px; --sx: .75; --sy: .7; }
+  .sec { padding-top: 80px; }
+  .sec-lg { padding-top: 96px; }
+  .products { padding-top: 80px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-big { font-size: 22px; line-height: 1.7; }
+  .contact, .p-contact { padding-top: 96px; padding-bottom: 160px; }
+  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-foot { padding-bottom: 100px; }
+  .p-contact { padding-bottom: 96px; }
+}
+
+/* 動きを減らす設定の端末では動かさずに表示する */
+@media (prefers-reduced-motion: reduce) {
+  .b, .up { animation: none; opacity: 1; }
+  .ld { display: none; }
+  .card .logo-box { transition: none; }
+}
